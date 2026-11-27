@@ -94,12 +94,18 @@ async function cargarProductos() {
       listaProductos.innerHTML = "<p style='color: #64748b;'>No hay productos registrados.</p>";
       return;
     }
+    
+    const urlFoto = producto.imagen_url ? producto.imagen_url : IMAGEN_POR_DEFECTO;
 
     productosMemoria.forEach((producto) => {
       const elemento = document.createElement("div");
       elemento.classList.add("producto");
 
       elemento.innerHTML = `
+        <div class="producto-imagen-box">
+          <img src="${urlFoto}" alt="${producto.nombre}" class="producto-img"/>
+        </div>
+        <div class="producto-cuerpo">
         <div>
           <h3>${producto.nombre}</h3>
           <p class="producto-precio">Precio: $${producto.precio}</p>
@@ -111,6 +117,9 @@ async function cargarProductos() {
         </div>
       `;
 
+
+
+      
       listaProductos.appendChild(elemento);
     });
   } catch (error) {
