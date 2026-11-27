@@ -95,9 +95,8 @@ async function cargarProductos() {
       return;
     }
     
-    const urlFoto = producto.imagen_url ? producto.imagen_url : IMAGEN_POR_DEFECTO;
-
     productosMemoria.forEach((producto) => {
+      const urlFoto = producto.imagen_url || IMAGEN_POR_DEFECTO;
       const elemento = document.createElement("div");
       elemento.classList.add("producto");
 
