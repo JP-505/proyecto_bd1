@@ -32,12 +32,48 @@ const IMAGEN_POR_DEFECTO =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(`
     <svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 24 24">
-    <defs>
-      <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" style="stop-color:#4f46e5;stop-opacity:1" />
-      </linearGradient>
-    </defs>
+      <defs>
+        <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0f172a"/>
+        <stop offset="100%" stop-color="#1e3a8a"/>
+        </linearGradient>
+      </defs>
+
+      <rect width="400" height="280" fill="url(#bg)"/>
+      <rect x="135" y="70" width="130" height="90" rx="10" fill="none" stroke="#60a5fa" stroke-widht="4"/>
+      <rect x1="135" y1="70" x2="255" y2="180" stroke="#60a5fa" stroke-width="4" stroke-lineacap="round"/>
+      <line x1="200" y1"160" x2"200" y2="180" stroke="#60a5fa" stroke-width="4"/>
+      <text x="200" y="220" font-family="Arial, sans-serif" font-size="15" fill="#93c5fd" text-anchor="middle"
+        Mi tienda Tech - Sin imagen
+      </text>
+    </svg>
+
   `);
+
+  function convertirArchivoABase64(archivo){
+    return new Promise((resolve,reject) => {
+      const lector = new FileReader();
+      lector.onload= () => resolve(lector.resolve);
+      lector.onerror = (error) => reject(error);
+      lector.readAsDataURL(archivo)
+    })
+  }
+
+
+  // Mostar vista previas inmediata cuando el usuario escoje una imagen de su pc
+if (imagenUrlActualinput) {
+  imagenArchivoInput.addEventListener("change", async (e) => {
+    const archivo = e.target.files[0];
+    if (!archivo) return;
+
+    const base64 = await convertirArchivoABase64(archivo);
+    vistaPrevia.src = base64;
+    contenedorVistaPrevia.style.display = "flex";
+
+  })
+}
+
+
 // 1. Función para consultar los productos y mostrarlos en el DOM (READ)
 async function cargarProductos() {
   if (!listaProductos) return;
@@ -45,6 +81,7 @@ async function cargarProductos() {
   try {
     const respuesta = await fetch(`${API_URL}/productos`);
     const productos = await respuesta.json();
+    productosMemoria = Array.isArray(productos) ? productos: [];
 
     listaProductos.innerHTML = "";
 
@@ -53,7 +90,7 @@ async function cargarProductos() {
       return;
     }
 
-    productos.forEach((producto) => {
+    productosMemoria.forEach((producto) => {
       const elemento = document.createElement("div");
       elemento.classList.add("producto");
 
@@ -77,11 +114,24 @@ async function cargarProductos() {
 }
 
 // 2. Cargar datos del producto en el formulario para editar (UPDATE - Paso 1)
-function cargarEnFormulario(id, nombre, precio, stock) {
-  productoId.value = id;
-  nombreInput.value = nombre;
-  precioInput.value = precio;
-  stockInput.value = stock;
+function cargarEnFormulario(id) {
+  const producto = productosMemoria.find((p)=> p.id === id);
+  if (!producto) return;
+
+  productoId.value = producto.id;
+  nombreInput.value = producto.nombre;
+  precioInput.value = producto.precio;
+  stockInput.value = producto.stock;
+  imagenUrlActualinput.value = producto.imagen_url ||"";
+  if (imagenArchivoInput) imagenArchivoInput.value = "";
+
+  if (producto.imagen_url && contenedorVistaPrevia) {
+    vistaPreviaImagen.src = producto.imagen_url;
+    textoVistaPrevia.textContent = "imagen actual en Cloudinary (elige otra si deseas cambiar)";
+    contenedorVistaPrevia.style.display = "none";
+  } else if (contenedorVistaPrevia) {
+    contenedorVistaPrevia.style.display = "none";
+  }
 
   tituloFormulario.textContent = "Editar Producto";
   btnGuardar.textContent = "Actualizar Producto";
@@ -92,8 +142,12 @@ function cargarEnFormulario(id, nombre, precio, stock) {
 
 // Cancelar edición y restaurar formulario
 function cancelarEdicion() {
+  if (!formulario) return
   formulario.reset();
   productoId.value = "";
+
+  if (imagenUrlActualinput) imagenUrlActualinput.value = "";
+  if (contenedorVistaPrevia) contenedorVistaPrevia.style.display = "none";
   tituloFormulario.textContent = "Registrar Producto";
   btnGuardar.textContent = "Guardar Producto";
   btnCancelar.style.display = "none";
