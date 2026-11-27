@@ -41,4 +41,4 @@ async function subirImganeCloudinary(imagenBase64) {
     return resultado.secure_url;
 }
 
-module.exports = { cloudinary, subirImganeCloudinary };
+module.exports = { cloudinary, SubirImagenCloudinary: subirImganeCloudinary, subirImganeCloudinary };

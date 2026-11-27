@@ -104,7 +104,7 @@ app.post('/productos', async (req, res) => {
 });
 
 
-app.post('/contactanos', (req, res) => {
+app.post(['/contactanos', '/contacto'], (req, res) => {
     const { nombre, correo, asunto, mensaje } = req.body || {};
     const datos = [nombre, correo, asunto, mensaje];
 
@@ -141,7 +141,7 @@ app.post('/contactanos', (req, res) => {
     });
 });
 
-app.get('/contactanos', requiereAdministrador, (req, res) => {
+app.get(['/contactanos', '/contacto'], requiereAdministrador, (req, res) => {
     const sql = "SELECT id, nombre, correo, asunto, mensaje FROM Contactanos ORDER BY id DESC";
 
     conexion.query(sql, (error, resultados) => {
@@ -156,7 +156,7 @@ app.get('/contactanos', requiereAdministrador, (req, res) => {
     });
 });
 
-app.delete('/contactanos/:id', requiereAdministrador, (req, res) => {
+app.delete(['/contactanos/:id', '/contacto/:id'], requiereAdministrador, (req, res) => {
     const { id } = req.params;
 
     if (!/^[1-9]\d*$/.test(id)) {
@@ -196,7 +196,7 @@ app.put("/productos/:id", async (req, res) => {
 
   // Si el usuario escogió una nueva imagen al editar, la subimos a Cloudinary y reemplazamos el enlace
   if (imagenBase64) {
-    urlImagenFinal = await subirImagenCloudinary(imagenBase64)
+    urlImagenFinal = await SubirImagenCloudinary(imagenBase64)
   }
 
   const sql = "UPDATE productos SET nombre = ?, precio = ?, stock = ?, imagen_url = COALESCE(?, imagen_url) WHERE id = ?";
