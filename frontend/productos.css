@@ -204,12 +204,14 @@ textarea:focus {
 
 /* --- Tarjetas de Producto --- */
 .lista-productos {
+    min-width: 0;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 15px;
 }
 
 .producto {
+    min-width: 0;
     background-color: #f8fafc;
     border: 1px solid #e2e8f0;
     border-radius: 10px;
@@ -218,6 +220,21 @@ textarea:focus {
     flex-direction: column;
     justify-content: space-between;
     gap: 12px;
+}
+
+.producto-imagen-box {
+    width: 100%;
+    height: 150px;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: #e2e8f0;
+}
+
+.producto-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .producto h3 {
