@@ -50,27 +50,29 @@ const IMAGEN_POR_DEFECTO =
 
   `);
 
-  function convertirArchivoABase64(archivo){
-    return new Promise((resolve,reject) => {
+function convertirArchivoABase64(archivo) {
+  return new Promise((resolve, reject) => {
       const lector = new FileReader();
-      lector.onload= () => resolve(lector.resolve);
-      lector.onerror = (error) => reject(error);
-      lector.readAsDataURL(archivo)
-    })
-  }
+      lector.onload = () => resolve(lector.result);
+      lector.onerror = () => reject(new Error("No se pudo leer la imagen seleccionada"));
+      lector.readAsDataURL(archivo);
+  });
+}
 
-
-  // Mostar vista previas inmediata cuando el usuario escoje una imagen de su pc
-if (imagenUrlActualinput) {
+// Mostrar una vista previa inmediata cuando se selecciona una imagen.
+if (imagenArchivoInput && vistaPrevia && contenedorVistaPrevia) {
   imagenArchivoInput.addEventListener("change", async (e) => {
     const archivo = e.target.files[0];
     if (!archivo) return;
 
-    const base64 = await convertirArchivoABase64(archivo);
-    vistaPrevia.src = base64;
-    contenedorVistaPrevia.style.display = "flex";
-
-  })
+    try {
+      vistaPrevia.src = await convertirArchivoABase64(archivo);
+      contenedorVistaPrevia.style.display = "flex";
+    } catch (error) {
+      console.error("Error al leer la imagen:", error);
+      alert(error.message);
+    }
+  });
 }
 
 
@@ -81,7 +83,10 @@ async function cargarProductos() {
   try {
     const respuesta = await fetch(`${API_URL}/productos`);
     const productos = await respuesta.json();
-    productosMemoria = Array.isArray(productos) ? productos: [];
+    if (!respuesta.ok || !Array.isArray(productos)) {
+      throw new Error(productos.mensaje || productos.error || "Respuesta inválida del servidor");
+    }
+    productosMemoria = productos;
 
     listaProductos.innerHTML = "";
 
@@ -110,6 +115,7 @@ async function cargarProductos() {
     });
   } catch (error) {
     console.error("Error al cargar productos:", error);
+    listaProductos.innerHTML = "<p style='color: #b91c1c;'>No se pudieron cargar los productos. Intenta de nuevo más tarde.</p>";
   }
 }
 
@@ -125,11 +131,12 @@ function cargarEnFormulario(id) {
   imagenUrlActualinput.value = producto.imagen_url ||"";
   if (imagenArchivoInput) imagenArchivoInput.value = "";
 
-  if (producto.imagen_url && contenedorVistaPrevia) {
-    vistaPreviaImagen.src = producto.imagen_url;
+  if (producto.imagen_url && contenedorVistaPrevia && vistaPrevia) {
+    vistaPrevia.src = producto.imagen_url;
     textoVistaPrevia.textContent = "imagen actual en Cloudinary (elige otra si deseas cambiar)";
-    contenedorVistaPrevia.style.display = "none";
+    contenedorVistaPrevia.style.display = "flex";
   } else if (contenedorVistaPrevia) {
+    vistaPrevia.src = "";
     contenedorVistaPrevia.style.display = "none";
   }
 
@@ -147,6 +154,7 @@ function cancelarEdicion() {
   productoId.value = "";
 
   if (imagenUrlActualinput) imagenUrlActualinput.value = "";
+  if (vistaPrevia) vistaPrevia.src = "";
   if (contenedorVistaPrevia) contenedorVistaPrevia.style.display = "none";
   tituloFormulario.textContent = "Registrar Producto";
   btnGuardar.textContent = "Guardar Producto";
@@ -165,29 +173,34 @@ if (formulario) {
     const id = productoId.value;
     const nombre = nombreInput.value;
     const precio = precioInput.value;
-    const stock = stockInput.value;
-
     try {
-      if (id) {
-        // MODO ACTUALIZAR (PUT)
-        await fetch(`${API_URL}/productos/${id}`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ nombre, precio, stock }),
-        });
-      } else {
-        // MODO CREAR (POST)
-        await fetch(`${API_URL}/productos`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ nombre, precio, stock }),
-        });
+      const stock = stockInput.value;
+      const archivo = imagenArchivoInput.files[0];
+      const imagenBase64 = archivo ? await convertirArchivoABase64(archivo) : null;
+      const body = JSON.stringify({
+        nombre,
+        precio,
+        stock,
+        imagenBase64,
+        imagen_url: imagenUrlActualinput.value || null,
+      });
+      const url = id ? `${API_URL}/productos/${id}` : `${API_URL}/productos`;
+
+      const respuesta = await fetch(url, {
+        method: id ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body,
+      });
+      const resultado = await respuesta.json();
+      if (!respuesta.ok) {
+        throw new Error(resultado.mensaje || resultado.error || "No se pudo guardar el producto");
       }
 
-      cancelarEdicion(); // Limpiar formulario y restaurar botones
-      cargarProductos(); // Refrescar la lista en pantalla
+      cancelarEdicion();
+      await cargarProductos();
     } catch (error) {
       console.error("Error al guardar el producto:", error);
+      alert(error.message || "No se pudo guardar el producto.");
     }
   });
 }

@@ -29,10 +29,11 @@
         </div>
 
         <div class="panel-tienda">
-            <section class="tarjeta" aria-labelledby="TituloFormulario">
-                <h2 id="TituloFormulario">Registrar Productos</h2>
+            <section class="tarjeta" aria-labelledby="tituloFormulario">
+                <h2 id="tituloFormulario">Registrar Productos</h2>
                 <form id="formularioProducto">
                     <input type="hidden" id="productoId" value="">
+                    <input type="hidden" id="imagenUrlActual" value="">
 
                     <div class="campo">
                         <label for="nombre">Nombre del producto:</label>
@@ -45,25 +46,25 @@
                     </div>
 
                     <div class="campo">
-                        <label for="Stock">Stock (Cantidad)</label>
-                        <input type="number" id="Stock" placeholder="Ej: 10" required>
+                        <label for="stock">Stock (Cantidad)</label>
+                        <input type="number" id="stock" placeholder="Ej: 10" required>
                     </div>
 
                     <div class="campo">
                         <label for="imagenArchivo">Imagen del producto</label>
-                        <input type="file" id="imagenArchivo" accept="image" />
+                        <input type="file" id="imagenArchivo" accept="image/*" />
                         <small class="ayuda-campo"> Puedes elejir una imagen de la carpeta Img</small>
 
                         <!--Contenedor de vista previa de la imagen seleccionada o actual-->
                         <div id="contenedorVistaPrevia" class="vista-previa-contenedor" style="display: none;">
-                            <img id="vistaPreviaImaagen" src="" alt="Vista previa del producto" />
+                            <img id="vistaPrevia" src="" alt="Vista previa del producto" />
                             <span id="textoVistaPrevia">Imagen seleccionada</span>
                         </div>
                     </div>
 
                     <div class="acciones-form">
-                        <button type="submit" id="btn-guardar" class="btn btn-guardar">Guardar Producto</button>
-                        <button type="button" id="btn-Cancelar" class="btn btn-cancelar"
+                        <button type="submit" id="btnGuardar" class="btn btn-guardar">Guardar Producto</button>
+                        <button type="button" id="btnCancelar" class="btn btn-cancelar"
                             style="display: none;">Cancelar</button>
                     </div>
                 </form>
