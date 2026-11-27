@@ -11,6 +11,24 @@ const app = express();
 app.use(cors());
 app.use(express.json({ limit: '10mb' })); // Aumentar el límite de tamaño de la solicitud a 10 MB
 
+conexion.query(
+    `CREATE TABLE IF NOT EXISTS Contactanos (
+        id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        nombre VARCHAR(100) NOT NULL,
+        correo VARCHAR(100) NOT NULL,
+        asunto VARCHAR(100) NOT NULL,
+        mensaje TEXT NOT NULL
+    )`,
+    (error) => {
+        if (error) {
+            console.error("Error al verificar la tabla 'Contactanos':", error);
+            return;
+        }
+
+        console.log("Tabla 'Contactanos' lista");
+    }
+);
+
 // verificar al iniciar el limite a 10MB para el envio de imagenes en Base64 hacia Cloudinary
 conexion.query("SHOW COLUMNS FROM productos LIKE 'imagen_url'",
     (error, resultados) => {
