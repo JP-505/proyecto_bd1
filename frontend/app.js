@@ -1,22 +1,43 @@
-const API_URL =
-window.location.hostname === "localhost"|| 
+const API_URL = 
+window.location.hostname === "localhost" ||
 window.location.hostname === "127.0.0.1" ||
 window.location.protocol === "file:"
-  ? "http://localhost:3000"
-  : "https://proyecto-bd1.onrender.com";
+ ? "http://localhost:3000"
+ : "";
 
 // Elementos del DOM
 const listaProductos = document.getElementById("listaProductos");
 const formulario = document.getElementById("formularioProducto");
 const productoId = document.getElementById("productoId");
+const imagenUrlActualinput = document.getElementById("imagenUrlActual");
 const nombreInput = document.getElementById("nombre");
 const precioInput = document.getElementById("precio");
 const stockInput = document.getElementById("stock");
+const imagenArchivoInput = document.getElementById("imagenArchivo");
+const contenedorVistaPrevia = document.getElementById("contenedorVistaPrevia");
+const vistaPrevia = document.getElementById("vistaPrevia");
+const textoVistaPrevia = document.getElementById("textoVistaPrevia");
 const btnGuardar = document.getElementById("btnGuardar");
 const btnCancelar = document.getElementById("btnCancelar");
 const tituloFormulario = document.getElementById("tituloFormulario");
 const formContacto = document.getElementById("formularioContacto");
 
+// Guardamos los productos en memoria para cargarlos facilmente al editar
+
+let productosMemoria = [];
+
+// Imagen SVG por defecto cuando un producto no tiene imagen subida a cloudinary
+
+const IMAGEN_POR_DEFECTO =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 24 24">
+    <defs>
+      <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#4f46e5;stop-opacity:1" />
+      </linearGradient>
+    </defs>
+  `);
 // 1. Función para consultar los productos y mostrarlos en el DOM (READ)
 async function cargarProductos() {
   if (!listaProductos) return;
