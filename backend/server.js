@@ -3,7 +3,6 @@ const express = require('express');
 const cors = require('cors');
 const { timingSafeEqual } = require('crypto');
 const conexion = require('./db');
-const contrasenaAdministrador = '1234';
 const { SubirImagenCloudinary } = require('./cloudinary');
 
 // Middlewares globales
@@ -55,6 +54,13 @@ conexion.query("SHOW COLUMNS FROM productos LIKE 'imagen_url'",
 
 function requiereAdministrador(req, res, next) {
     const contrasenaRecibida = req.get('X-Admin-Password');
+    const contrasenaAdministrador = process.env.ADMIN_PASSWORD;
+
+    if (!contrasenaAdministrador) {
+        return res.status(503).json({
+            mensaje: "El acceso de administrador no está configurado en el servidor"
+        });
+    }
 
     if (typeof contrasenaRecibida !== 'string') {
         return res.status(401).json({
