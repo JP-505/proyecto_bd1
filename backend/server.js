@@ -211,6 +211,55 @@ app.delete(['/contactanos/:id', '/contacto/:id'], requiereAdministrador, (req, r
     });
 });
 
+// ========================================================
+// RUTAS DE RESEÑAS DE PRODUCTOS (MONGODB - NoSQL)
+// ========================================================
+
+// 8. Obtener todas las reseñas (READ)
+app.get("/resenas", async (req, res) => {
+  try {
+    const resenas = await Resena.find().sort({ fecha: -1 });
+    res.json(resenas);
+  } catch (error) {
+    console.error("Error al obtener las reseñas:", error.message);
+    res.status(500).json({ error: "Error al obtener las reseñas" });
+  }
+});
+
+// Crear una nueva reseña (CREATE)
+app.post("/resenas", async (req, res) => {
+  try {
+    const { producto, cliente, calificacion, comentario, etiquetas, detalles } = req.body;
+
+    if (!producto || !cliente || !calificacion || !comentario) {
+      return res.status(400).json({ error: "Todos los campos obligatorios deben estar presentes" });
+    }
+
+    const nuevaResena = new Resena({
+      producto,
+      cliente,
+      calificacion: Number(calificacion),
+      comentario,
+      etiquetas: {
+        pros: detalles.pros || "",
+        contras: detalles.contras || ""
+      },
+    });
+    const resenaGuardada = await nuevaResena.save();
+
+    res.status(201).json({
+      mensaje: "Reseña creada correctamente",
+      id: resenaGuardada._id,
+      documento: resenaGuardada,
+    });
+  } catch (error) {
+    console.error("Error al crear la reseña:", error.message);
+    res.status(500).json({ error: "Error al crear la reseña" });
+  }
+});
+
+
+
 // 3. Actualizar un producto existente (UPDATE)
 app.put("/productos/:id", async (req, res) => {
   try {
