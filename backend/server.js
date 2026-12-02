@@ -4,6 +4,7 @@ const cors = require('cors');
 const { timingSafeEqual } = require('crypto');
 const conexion = require('./db');
 const { SubirImagenCloudinary } = require('./cloudinary');
+const Resena = require('./mongo');
 
 // Middlewares globales
 const app = express();
@@ -316,7 +317,60 @@ app.post("/resenas", async (req, res) => {
   }
 });
 
-// Iniciar el servidor
+
+// 10. Actualizar una reseña existente por su _id (UPDATE)
+
+app.put("/reseñas/:id", async (req, res) => {
+    try {
+        const id = req.params.id;
+        const {producto, cliente, calificacion, comentario, etiquetas, detalles} = req.body;
+
+        const resenaActualizada = await Resena.findByidAndUpdate(
+            id,
+            {
+                producto,
+                cliente,
+                calificacion: Number(calificacion),
+                comentario,
+                etiquetas: Array.isArray(etiquetas) ? etiquetas: [],
+                detalles: {
+                    pros: detalles?.pros || "",
+                    contras: detalles?.contras || "",
+                },
+            },
+            {new: true, runValidators: true}
+        );
+        if (!resenaActualizada) {
+            return res.status(404).json({mensaje: "Reseña no encontrada"});
+        }
+
+        res.json({
+            mensaje: "Reseña actualizada correctamente",
+            documento: resenaActualizada,
+        });
+    } catch (error) {
+        console.error("Error al actualizar reseña:", error);
+        res.status(500).json({mensaje: "Error al actualizar la reseña"});
+    }
+});
+
+// 11. Eliminar una reseña por su _id (DELETE)
+app.delete("/resenas/:id", async(req, res) => {
+    try {
+        const id = req.params.id;
+        const resenaEliminada = await Resena.findByidAndDelete(id);
+
+        if (!resenaEliminada) {
+            return res.status(404).json({mensaje: "Reseña no encontrada"});
+        }
+        res.json({mensaje: "Reseña eliminada correctamente"});
+    } catch (error) {
+        console.error("Error al eliminar reseña:", error);
+        res.status(500).json({mensaje: "Error al eliminar la reseña"});
+    }
+});
+
+// Iniciar el servidor en el puerto 3000
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Servidor escuchando en http://localhost:${PORT}`);

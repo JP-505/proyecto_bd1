@@ -1,0 +1,206 @@
+main.contenedor {
+    flex: 1;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+.logo {
+    color: var(--text-main);
+}
+
+.logo strong {
+    color: var(--primary-blue);
+}
+
+.nav-contenido {
+    min-height: 28px;
+}
+
+.encabezado-principal {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.encabezado-principal h1 {
+    color: var(--text-main);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.encabezado-principal p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.panel-tienda {
+    display: grid;
+    grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+}
+
+.tarjeta {
+    min-width: 0;
+    padding: 1.75rem;
+    background-color: var(--bg-white);
+    border: 1px solid rgba(226, 232, 240, 0.6);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+}
+
+.tarjeta h2 {
+    color: var(--text-main);
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+#formularioResena {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.campo label {
+    color: #475569;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    color: #334155;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+    color: #94a3b8;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(29, 92, 229, 0.12);
+}
+
+.campo textarea {
+    resize: vertical;
+}
+
+.acciones-form {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+}
+
+.btn {
+    padding: 0.7rem 1rem;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-guardar {
+    flex: 1;
+    color: #ffffff;
+    background-color: var(--primary-blue);
+}
+
+.btn-guardar:hover {
+    background-color: var(--primary-blue-hover);
+}
+
+.btn-cancelar {
+    color: var(--btn-gray-text);
+    background-color: var(--btn-gray-bg);
+}
+
+.btn-cancelar:hover {
+    background-color: #cbd5e1;
+}
+
+.lista-resenas {
+    display: grid;
+    gap: 1rem;
+}
+
+.resena {
+    min-width: 0;
+    padding: 1rem;
+    background-color: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.resena h3 {
+    color: var(--text-main);
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+}
+
+.resena p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+    .panel-tienda {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-contenido {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 0.75rem 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    main.contenedor {
+        padding-top: 2rem;
+    }
+
+    .encabezado-principal h1 {
+        font-size: 1.6rem;
+    }
+
+    .tarjeta {
+        padding: 1.25rem;
+    }
+}
