@@ -1,3 +1,5 @@
+// Si abrimos el frontend en local (Live Server o archivo local), se conecta a http://localhost:3000
+// Si está desplegado en internet, se conecta al backend en Render:
 const API_URL =
   window.location.hostname === "localhost" ||
   window.location.hostname === "127.0.0.1" ||
@@ -5,7 +7,7 @@ const API_URL =
     ? "http://localhost:3000"
     : "https://proyecto-bd1-slg1.onrender.com";
 
-// Elementos del DOM
+// Elementos del DOM para Productos
 const listaProductos = document.getElementById("listaProductos");
 const formulario = document.getElementById("formularioProducto");
 const productoId = document.getElementById("productoId");
@@ -16,18 +18,16 @@ const stockInput = document.getElementById("stock");
 const imagenArchivoInput = document.getElementById("imagenArchivo");
 const contenedorVistaPrevia = document.getElementById("contenedorVistaPrevia");
 const vistaPreviaImagen = document.getElementById("vistaPreviaImagen");
-const textoVistaPrevia = document.getElementById("TextoVistaPrevia");
+const textoVistaPrevia = document.getElementById("textoVistaPrevia");
 const btnGuardar = document.getElementById("btnGuardar");
 const btnCancelar = document.getElementById("btnCancelar");
 const tituloFormulario = document.getElementById("tituloFormulario");
 const formContacto = document.getElementById("formularioContacto");
 
-// Guardamos los productos en memoria para cargarlos facilmente al editar
-
+// Guardamos los productos en memoria para cargarlos fácilmente al editar
 let productosMemoria = [];
 
-// Imagen SVG por defecto cuano un producto aún no tien imagen subida a Cloudinary
-
+// Imagen SVG por defecto cuando un producto aún no tiene imagen subida a Cloudinary
 const IMAGEN_POR_DEFECTO =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(`
@@ -48,7 +48,7 @@ const IMAGEN_POR_DEFECTO =
     </svg>
   `);
 
-// Convertir un archivo seleccionado en <input type="file" a cadena Base64
+// Convierte un archivo seleccionado en <input type="file"> a cadena Base64
 function convertirArchivoABase64(archivo) {
   return new Promise((resolve, reject) => {
     const lector = new FileReader();
@@ -58,8 +58,7 @@ function convertirArchivoABase64(archivo) {
   });
 }
 
-// Mostrar vista previa inmediata cuando el usuario escoge una imagen de su pc
-
+// Mostrar vista previa inmediata cuando el usuario escoge una imagen de su computador
 if (imagenArchivoInput) {
   imagenArchivoInput.addEventListener("change", async (e) => {
     const archivo = e.target.files[0];
@@ -67,37 +66,8 @@ if (imagenArchivoInput) {
 
     const base64 = await convertirArchivoABase64(archivo);
     vistaPreviaImagen.src = base64;
-    textoVistaPrevia.textContent = "Imagen seleccionada";
+    textoVistaPrevia.textContent = `Nueva imagen: ${archivo.name}`;
     contenedorVistaPrevia.style.display = "flex";
-  });
-}
-
-const menuToggle = document.querySelector(".menu-toggle");
-const menuPrincipal = document.getElementById("menuPrincipal");
-
-if (menuToggle && menuPrincipal) {
-  const cerrarMenu = () => {
-    menuPrincipal.classList.remove("abierto");
-    menuToggle.classList.remove("abierto");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Abrir menú de navegación");
-  };
-
-  menuToggle.addEventListener("click", () => {
-    const menuAbierto = menuToggle.getAttribute("aria-expanded") === "true";
-    menuPrincipal.classList.toggle("abierto", !menuAbierto);
-    menuToggle.classList.toggle("abierto", !menuAbierto);
-    menuToggle.setAttribute("aria-expanded", String(!menuAbierto));
-    menuToggle.setAttribute(
-      "aria-label",
-      menuAbierto ? "Abrir menú de navegación" : "Cerrar menú de navegación",
-    );
-  });
-
-  menuPrincipal.addEventListener("click", (event) => {
-    if (event.target instanceof HTMLAnchorElement) {
-      cerrarMenu();
-    }
   });
 }
 
@@ -112,9 +82,8 @@ async function cargarProductos() {
 
     listaProductos.innerHTML = "";
 
-    if (productos.length === 0) {
-      listaProductos.innerHTML =
-        "<p style='color: #64748b;'>No hay productos registrados.</p>";
+    if (productosMemoria.length === 0) {
+      listaProductos.innerHTML = "<p style='color: #64748b;'>No hay productos registrados.</p>";
       return;
     }
 
@@ -122,10 +91,7 @@ async function cargarProductos() {
       const elemento = document.createElement("div");
       elemento.classList.add("producto");
 
-      // FALTABA
-      const urlFoto = producto.imagen_url
-        ? producto.imagen_url
-        : IMAGEN_POR_DEFECTO;
+      const urlFoto = producto.imagen_url ? producto.imagen_url : IMAGEN_POR_DEFECTO;
 
       elemento.innerHTML = `
         <div class="producto-imagen-box">
@@ -143,7 +109,6 @@ async function cargarProductos() {
           </div>
         </div>
       `;
-      // HASTA AQUI
 
       listaProductos.appendChild(elemento);
     });
@@ -166,9 +131,8 @@ function cargarEnFormulario(id) {
 
   if (producto.imagen_url && contenedorVistaPrevia) {
     vistaPreviaImagen.src = producto.imagen_url;
-    textoVistaPrevia.textContent =
-      "Imagen actual en Cloudinary (elige otra si deseas cambiar)";
-    contenedorVistaPrevia.style.display = "flex"; // CAMMBIAR
+    textoVistaPrevia.textContent = "Imagen actual en Cloudinary (elige otra si deseas cambiarla)";
+    contenedorVistaPrevia.style.display = "flex";
   } else if (contenedorVistaPrevia) {
     contenedorVistaPrevia.style.display = "none";
   }
@@ -184,7 +148,6 @@ function cancelarEdicion() {
   if (!formulario) return;
   formulario.reset();
   productoId.value = "";
-
   if (imagenUrlActualInput) imagenUrlActualInput.value = "";
   if (contenedorVistaPrevia) contenedorVistaPrevia.style.display = "none";
   tituloFormulario.textContent = "Registrar Producto";
@@ -212,29 +175,24 @@ if (formulario) {
 
     try {
       btnGuardar.disabled = true;
-      btnGuardar.textContent = archivoSeleccionado
-        ? "Subiendo imagen a Cloudinary..."
-        : "Guardando...";
+      btnGuardar.textContent = archivoSeleccionado ? "Subiendo imagen a Cloudinary..." : "Guardando...";
 
       let imagenBase64 = null;
       if (archivoSeleccionado) {
         imagenBase64 = await convertirArchivoABase64(archivoSeleccionado);
       }
 
-      const respuesta = await fetch(
-        id ? `${API_URL}/productos/${id}` : `${API_URL}/productos`,
-        {
-          method: id ? "PUT" : "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            nombre,
-            precio,
-            stock,
-            imagen_url,
-            imagenBase64,
-          }),
-        },
-      );
+      const respuesta = await fetch(id ? `${API_URL}/productos/${id}` : `${API_URL}/productos`, {
+        method: id ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nombre,
+          precio,
+          stock,
+          imagen_url,
+          imagenBase64,
+        }),
+      });
 
       const datos = await respuesta.json();
 
@@ -257,9 +215,7 @@ if (formulario) {
 
 // 4. Eliminar un producto (DELETE)
 async function eliminarProducto(id) {
-  const confirmar = confirm(
-    "¿Deseas eliminar este producto de la base de datos?",
-  );
+  const confirmar = confirm("¿Deseas eliminar este producto de la base de datos?");
   if (!confirmar) return;
 
   try {
@@ -280,7 +236,7 @@ async function eliminarProducto(id) {
 const listaMensajes = document.getElementById("listaMensajes");
 const btnRecargarMensajes = document.getElementById("btnRecargarMensajes");
 
-// 5. Formulario de contacto (envío a la base de datos vía API - POST /contacto)
+// 5. Formulario de contacto (POST /contacto)
 if (formContacto) {
   formContacto.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -308,18 +264,13 @@ if (formContacto) {
       if (respuesta.ok) {
         alert(datos.mensaje || "¡Mensaje de contacto enviado con éxito!");
         formContacto.reset();
-        cargarMensajes(); // Actualiza la lista en tiempo real sin recargar página
+        cargarMensajes();
       } else {
-        alert(
-          "Error al enviar mensaje: " +
-            (datos.mensaje || "Ocurrió un problema"),
-        );
+        alert("Error al enviar mensaje: " + (datos.mensaje || "Ocurrió un problema"));
       }
     } catch (error) {
       console.error("Error al enviar mensaje de contacto:", error);
-      alert(
-        "No se pudo conectar con el servidor. Verifica que el backend esté encendido.",
-      );
+      alert("No se pudo conectar con el servidor. Verifica que el backend esté encendido.");
     } finally {
       if (botonSubmit) {
         botonSubmit.disabled = false;
@@ -329,7 +280,7 @@ if (formContacto) {
   });
 }
 
-// 6. Consultar y mostrar los mensajes de contacto en pantalla (READ - GET /contacto)
+// 6. Consultar y mostrar los mensajes de contacto en pantalla (GET /contacto)
 async function cargarMensajes() {
   if (!listaMensajes) return;
 
@@ -398,27 +349,27 @@ async function eliminarMensaje(id) {
   }
 }
 
-// Botón para refrescar la lista de mensajes manualmente
 if (btnRecargarMensajes) {
   btnRecargarMensajes.addEventListener("click", cargarMensajes);
 }
 
+// ============================================================================
 // MÓDULO DE RESEÑAS DE PRODUCTOS (CRUD)
+// ============================================================================
+
 const listaResenas = document.getElementById("listaResenas");
 const formularioResena = document.getElementById("formularioResena");
-const resenaIDInput = document.getElementById("resenaId");
+const resenaIdInput = document.getElementById("resenaId");
 const resenaProductoInput = document.getElementById("resenaProducto");
 const resenaClienteInput = document.getElementById("resenaCliente");
 const resenaCalificacionInput = document.getElementById("resenaCalificacion");
-const resenaEtiquetaInput = document.getElementById("resenaEtiquetas");
-const resenaProsInput = document.getElementById("resenasPros");
-const resenaContrasInput = document.getElementById("resenasContras");
+const resenaEtiquetasInput = document.getElementById("resenaEtiquetas");
+const resenaProsInput = document.getElementById("resenaPros");
+const resenaContrasInput = document.getElementById("resenaContras");
 const resenaComentarioInput = document.getElementById("resenaComentario");
 const btnGuardarResena = document.getElementById("btnGuardarResena");
 const btnCancelarResena = document.getElementById("btnCancelarResena");
-const tituloFormularioResena = document.getElementById(
-  "tituloFormularioResena",
-);
+const tituloFormularioResena = document.getElementById("tituloFormularioResena");
 
 let resenasMemoria = [];
 
@@ -434,18 +385,16 @@ async function cargarResenas() {
     listaResenas.innerHTML = "";
 
     if (resenasMemoria.length === 0) {
-      listaResenas.innerHTML =
-        "<p style='color: #64748b;'>No hay reseñas registradas todavía.</p>";
+      listaResenas.innerHTML = "<p style='color: #64748b;'>No hay reseñas registradas todavía.</p>";
       return;
     }
+
     resenasMemoria.forEach((resena) => {
       const estrellasLlenas = "★".repeat(Number(resena.calificacion) || 5);
-      const estrellasVacias = "☆".repeat(
-        5 - (Number(resena.calificacion) || 5),
-      );
+      const estrellasVacias = "☆".repeat(5 - (Number(resena.calificacion) || 5));
 
       const fechaFormateada = resena.fecha
-        ? new Date(resena.fecha).toLocaleString("es-Es", {
+        ? new Date(resena.fecha).toLocaleString("es-ES", {
             dateStyle: "short",
             timeStyle: "short",
           })
@@ -454,8 +403,8 @@ async function cargarResenas() {
       const etiquetasHTML =
         Array.isArray(resena.etiquetas) && resena.etiquetas.length > 0
           ? `<div class="resena-etiquetas">
-                ${resena.etiquetas.map((tag) => `<span class="etiqueta-mongo">#${tag}</span>`).join("")}
-                </div>`
+              ${resena.etiquetas.map((tag) => `<span class="etiqueta-mongo">#${tag}</span>`).join("")}
+            </div>`
           : "";
 
       const pros = resena.detalles?.pros || "";
@@ -463,42 +412,43 @@ async function cargarResenas() {
       const detallesHTML =
         pros || contras
           ? `<div class="resena-detalles">
-                ${pros ? `<div class="detalle-item detalle-pros"><strong>Pros:</strong> ${pros}</div>` : ""}
-                ${contras ? `<div class="detalle-item detalle-contras"><strong>Contras:</strong> ${contras}</div>` : ""}
-                </div>`
+              ${pros ? `<div class="detalle-item detalle-pros"><strong>Pros:</strong> ${pros}</div>` : ""}
+              ${contras ? `<div class="detalle-item detalle-contras"><strong>Contras:</strong> ${contras}</div>` : ""}
+            </div>`
           : "";
 
       const tarjeta = document.createElement("div");
       tarjeta.classList.add("tarjeta-resena");
 
       tarjeta.innerHTML = `
-      <div class="resena-encabezado">
-        <div>
-          <div class="resena-producto">${resena.producto}</div>
-          <div class="resena-cliente">Por: <strong>${resena.cliente}</strong></div>
+        <div class="resena-encabezado">
+          <div>
+            <div class="resena-producto">${resena.producto}</div>
+            <div class="resena-cliente">Por: <strong>${resena.cliente}</strong></div>
+          </div>
+          <div class="resena-estrellas" title="Calificación: ${resena.calificacion} de 5">
+            ${estrellasLlenas}${estrellasVacias}
+          </div>
         </div>
-        <div class="resena-estrellas" title="Calificación: ${resena.calificacion} de 5">
-          ${estrellasLlenas}${estrellasVacias}
+
+        <div class="resena-comentario">${resena.comentario}</div>
+
+        ${detallesHTML}
+        ${etiquetasHTML}
+
+        <div class="resena-footer">
+          <span class="resena-meta">Publicado: ${fechaFormateada}</span>
+          <div class="acciones">
+            <button class="btn-editar" onclick="cargarResenaEnFormulario('${resena._id}')">Editar</button>
+            <button class="btn-eliminar" onclick="eliminarResena('${resena._id}')">Eliminar</button>
+          </div>
         </div>
-      </div>
-
-      <div class="resena-comentario">${resena.comentario}</div>
-
-      ${detallesHTML}
-      ${etiquetasHTML}
-
-      <div class="resena-footer">
-        <span class="resena-meta">Publicado: ${fechaFormateada}</span>
-        <div class="acciones">
-          <button class="btn-editar" onclick="cargarResenaEnFormulario('${resena._id}')">Editar</button>
-          <button class="btn-eliminar" onclick="eliminarResena('${resena._id}')">Eliminar</button>
-        </div>
-      </div>
       `;
+
       listaResenas.appendChild(tarjeta);
     });
   } catch (error) {
-    console.error("Error al cargar las reseñas", error);
+    console.error("Error al cargar las reseñas:", error);
     listaResenas.innerHTML =
       "<p style='color: #dc2626;'>Error al conectar con el servidor para obtener las reseñas.</p>";
   }
@@ -509,16 +459,15 @@ function cargarResenaEnFormulario(id) {
   const resena = resenasMemoria.find((r) => r._id === id);
   if (!resena) return;
 
-  resenaIDInput.value = resena._id;
+  resenaIdInput.value = resena._id;
   resenaProductoInput.value = resena.producto;
   resenaClienteInput.value = resena.cliente;
   resenaCalificacionInput.value = resena.calificacion;
-  resenaEtiquetaInput.value = Array.isArray(resena.etiquetas)
-    ? resena.etiquetas.join(", ")
-    : "";
+  resenaEtiquetasInput.value = Array.isArray(resena.etiquetas) ? resena.etiquetas.join(", ") : "";
   resenaProsInput.value = resena.detalles?.pros || "";
   resenaContrasInput.value = resena.detalles?.contras || "";
   resenaComentarioInput.value = resena.comentario;
+
   tituloFormularioResena.textContent = "Editar Reseña";
   btnGuardarResena.textContent = "Actualizar Reseña";
   btnCancelarResena.style.display = "block";
@@ -529,11 +478,12 @@ function cargarResenaEnFormulario(id) {
 function cancelarEdicionResena() {
   if (!formularioResena) return;
   formularioResena.reset();
-  resenaIDInput.value = "";
+  resenaIdInput.value = "";
   tituloFormularioResena.textContent = "Registrar Reseña";
   btnGuardarResena.textContent = "Guardar Reseña";
   btnCancelarResena.style.display = "none";
 }
+
 if (btnCancelarResena) {
   btnCancelarResena.addEventListener("click", cancelarEdicionResena);
 }
@@ -543,19 +493,22 @@ if (formularioResena) {
   formularioResena.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const id = resenaIDInput.value;
+    const id = resenaIdInput.value;
     const producto = resenaProductoInput.value.trim();
     const cliente = resenaClienteInput.value.trim();
     const calificacion = Number(resenaCalificacionInput.value);
     const comentario = resenaComentarioInput.value.trim();
-    const etiquetas = resenaEtiquetaInput.value
+
+    const etiquetas = resenaEtiquetasInput.value
       .split(",")
       .map((tag) => tag.trim())
       .filter((tag) => tag !== "");
+
     const detalles = {
       pros: resenaProsInput.value.trim(),
       contras: resenaContrasInput.value.trim(),
     };
+
     const datosResena = {
       producto,
       cliente,
@@ -564,8 +517,6 @@ if (formularioResena) {
       etiquetas,
       detalles,
     };
-    const pros = resenaProsInput.value.trim();
-    const contras = resenaContrasInput.value.trim();
 
     try {
       if (id) {
@@ -581,13 +532,12 @@ if (formularioResena) {
           body: JSON.stringify(datosResena),
         });
       }
+
       cancelarEdicionResena();
       cargarResenas();
     } catch (error) {
-      console.error("Error al guardar la reseña", error);
-      alert(
-        "Error al guardar la reseña. Verifica la conexión con el servidor.",
-      );
+      console.error("Error al guardar la reseña:", error);
+      alert("No se pudo guardar la reseña. Verifica que el backend esté activo.");
     }
   });
 }
@@ -601,12 +551,14 @@ async function eliminarResena(id) {
     await fetch(`${API_URL}/resenas/${id}`, {
       method: "DELETE",
     });
-    if (resenaIDInput && resenaIDInput.value === id) {
+
+    if (resenaIdInput && resenaIdInput.value === id) {
       cancelarEdicionResena();
     }
+
     cargarResenas();
   } catch (error) {
-    console.error("Error al eliminar la reseña", error);
+    console.error("Error al eliminar la reseña:", error);
   }
 }
 

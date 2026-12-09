@@ -1,117 +1,122 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reseñas</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="resenas.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reseñas de Clientes — MiTienda Tech</title>
+
+    <!-- Fuente moderna -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="estilos.css" />
 </head>
+
 <body>
+    <!-- ===== BARRA DE NAVEGACIÓN MEJORADA (NAVBAR) ===== -->
     <header class="navbar">
         <div class="contenedor nav-contenido">
-            <a href="index.html" class="logo"> Mi<strong>Tienda</strong></a>
-        <nav class="nav-links">
-            <a href="index.html">Inicio</a>
-            <a href="productos.html">Productos</a>
-            <a href="contacto.html">Contacto</a>
-            <a href="resenas.html">Reseñas</a>
-        </nav>
-    </div>
+            <a href="index.html" class="logo">
+                <span class="logo-icono">&#9889;</span>
+                Mi<strong>Tienda</strong><span class="logo-badge">Tech</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="resenas.html" class="activo">Reseñas</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+        </div>
     </header>
 
-    <!--CONTENIDO PRINCIPAL-->
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
     <main class="contenedor">
         <div class="encabezado-principal">
-            <h1>Reseñas y Opiniones de cliente</h1>
-            <p>Conoce la experiencia de nuestros compradores y
-                comparte tu calificación
-            </p>
+            <h1>Reseñas y Opiniones de Clientes</h1>
+            <p>Conoce la experiencia de nuestros compradores y comparte tu calificación sobre nuestros productos</p>
         </div>
 
         <div class="panel-tienda">
-            <!--SECCION 1: Formulario CRUD de Reseñas-->
+            <!-- SECCIÓN 1: Formulario CRUD de Reseñas -->
             <section class="tarjeta" id="registroResena">
                 <h2 id="tituloFormularioResena">Registrar Reseña</h2>
 
                 <form id="formularioResena">
-                    <!--Campo oculto para almacenar el identificador en caso de edicion-->
+                    <!-- Campo oculto para almacenar el identificador en caso de edición -->
                     <input type="hidden" id="resenaId" value="" />
 
                     <div class="campo">
-                        <label for="resenaProducto">
-                            Nombre del producto:
-                        </label>
+                        <label for="resenaProducto">Nombre del producto:</label>
                         <input type="text" id="resenaProducto" placeholder="Ej: Teclado USB Ergonómico" required />
                     </div>
 
                     <div class="campo">
-                        <label for="resenaProducto">Nombre</label>
-                        <input type="text" id="resenaProducto" placeholder="Ej: Laura Martínez" required />
+                        <label for="resenaCliente">Nombre del cliente:</label>
+                        <input type="text" id="resenaCliente" placeholder="Ej: Laura Martínez" required />
                     </div>
 
                     <div class="campo">
-                        <label for="resenaCalificacion">Calificación (Estrellas)</label>
+                        <label for="resenaCalificacion">Calificación (Estrellas):</label>
                         <select id="resenaCalificacion" required>
                             <option value="5">★★★★★ (5 - Excelente)</option>
-                            <option value="4">★★★★☆ (4 - Muy Bueno)</option>
+                            <option value="4">★★★★☆ (4 - Muy bueno)</option>
                             <option value="3">★★★☆☆ (3 - Regular)</option>
                             <option value="2">★★☆☆☆ (2 - Malo)</option>
-                            <option value="1">★☆☆☆☆ (1 - Muy Malo)</option>
+                            <option value="1">★☆☆☆☆ (1 - Muy malo)</option>
                         </select>
                     </div>
 
                     <div class="campo">
-                        <label for="resenaEtiquetas"> Etiquetas destacadas (separadas por coma):</label>
-                        <input type="text" id="resenaEtiquetas" placeholder="Ej: Envío rapido, Buena Calidad, Reconocido">
+                        <label for="resenaEtiquetas">Etiquetas destacadas (separadas por coma):</label>
+                        <input type="text" id="resenaEtiquetas"
+                            placeholder="Ej: Envío rápido, Buena calidad, Recomendado" />
                     </div>
 
                     <div class="campo">
-                        <label for="resenasPros"> Aspectos Positivos (Pros):</label>
-                        <input type="text" id="resenasPros" placeholder="Ej: Excelente material y muy cómodo">
+                        <label for="resenaPros">Aspectos positivos (Pros):</label>
+                        <input type="text" id="resenaPros" placeholder="Ej: Excelente material y muy cómodo" />
                     </div>
 
                     <div class="campo">
-                        <label for="resenasContras"> Aspectos Mejorar (Contras):</label>
-                        <input type="text" id="resenasContras" placeholder="Ej: El cable podrias ser más largo">
+                        <label for="resenaContras">Aspectos por mejorar (Contras):</label>
+                        <input type="text" id="resenaContras" placeholder="Ej: El cable podría ser más largo" />
                     </div>
 
                     <div class="campo">
-                        <label for="resenaComentario" rows="3">
-                            Opinión del cliente:
-                        </label>
-                        <textarea id="resenaComentario" rows="3" placeholder="Escribe tu experiencia con el producto..." required></textarea>
+                        <label for="resenaComentario">Opinión del cliente:</label>
+                        <textarea id="resenaComentario" rows="3" placeholder="Escribe tu experiencia con el producto..."
+                            required></textarea>
                     </div>
 
                     <div class="acciones-form">
                         <button type="submit" id="btnGuardarResena" class="btn btn-guardar">Guardar Reseña</button>
-                        <button type="button" id="btnCancelarResena" class="btn btn-cancelar" style="display: none;"></button>
+                        <button type="button" id="btnCancelarResena" class="btn btn-cancelar"
+                            style="display: none;">Cancelar</button>
                     </div>
-
                 </form>
             </section>
 
-            <!--SECCION 2: Lista de Reseñas-->
+            <!-- SECCIÓN 2: Lista de Reseñas -->
             <section class="tarjeta" id="seccionListaResenas">
                 <h2>Opiniones Publicadas</h2>
                 <div id="listaResenas" class="lista-resenas">
-                    <!--Las Reseñas se cargan dinamicamente desde app.js-->
+                    <!-- Las reseñas se cargan dinámicamente desde app.js -->
                 </div>
             </section>
-
         </div>
-
     </main>
 
-    <!--PIE DE PAGINA (FOOTER)-->
+    <!-- ===== PIE DE PÁGINA (FOOTER) ===== -->
     <footer class="footer">
         <div class="contenedor footer-contenido">
-            <p>&copy; 2026 Mi tienda Tech - Opiniones y Calificaciones de Clientes</p>
+            <p>&copy; 2026 MiTienda Tech — Opiniones y Calificaciones de Clientes.</p>
         </div>
     </footer>
 
     <script src="app.js"></script>
-    
 </body>
+
 </html>
