@@ -1,9 +1,13 @@
-require("dotenv").config();
+const path = require("node:path");
+require("dotenv").config({
+  path: [path.join(__dirname, ".env.local"), path.join(__dirname, ".env")],
+});
 const express = require("express");
 const cors = require("cors");
 const conexion = require("./db"); // Conexión MySQL creada en db.js
 const Resena = require("./mongo"); // Modelo MongoDB creado en mongo.js
 const { subirImagenCloudinary } = require("./cloudinary"); // Servicio de imágenes Cloudinary
+const requireAdminPassword = require("./adminAuth");
 
 const app = express();
 
@@ -155,7 +159,7 @@ app.post("/contacto", (req, res) => {
 });
 
 // 6. Consultar todos los mensajes de contacto (GET)
-app.get("/contacto", (req, res) => {
+app.get("/contacto", requireAdminPassword, (req, res) => {
   const sql = "SELECT * FROM mensajes_contacto ORDER BY fecha_registro DESC";
 
   conexion.query(sql, (error, resultados) => {
@@ -168,7 +172,7 @@ app.get("/contacto", (req, res) => {
 });
 
 // 7. Eliminar un mensaje de contacto (DELETE)
-app.delete("/contacto/:id", (req, res) => {
+app.delete("/contacto/:id", requireAdminPassword, (req, res) => {
   const id = req.params.id;
   const sql = "DELETE FROM mensajes_contacto WHERE id = ?";
 

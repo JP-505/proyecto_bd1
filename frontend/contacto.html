@@ -29,7 +29,7 @@
             <input type="text" name="nombre" id="nombre" placeholder="Escribe tu nombre" required>
             <br><br>
             <label for="correo">Correo</label>
-            <input type="email" name="correo" id="correo" placeholder="Escribe tu correo" required>
+            <input type="email" name="email" id="correo" placeholder="Escribe tu correo" required>
             <br><br>
             <label for="asunto">Asunto</label>
             <input type="text" name="asunto" id="asunto" placeholder="Ej: Consulta sobre un producto" required>
@@ -109,7 +109,7 @@
 
         const correo = document.createElement('p');
         correo.className = 'mensaje-mail';
-        correo.textContent = mensaje.correo;
+        correo.textContent = mensaje.email;
 
         const asunto = document.createElement('p');
         asunto.className = 'mensaje-asunto';
@@ -152,7 +152,7 @@
 
       const formData = {
         nombre: document.getElementById('nombre').value,
-        correo: document.getElementById('correo').value,
+        email: document.getElementById('correo').value,
         asunto: document.getElementById('asunto').value,
         mensaje: document.getElementById('mensaje').value
       };
