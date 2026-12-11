@@ -11,6 +11,7 @@ const app = express();
 app.use(cors()); // Permitir peticiones desde el frontend
 // Ampliamos el límite a 10MB para permitir el envío de imágenes en Base64 hacia Cloudinary
 app.use(express.json({ limit: "10mb" }));
+app.use(express.urlencoded({ extended: false }));
 
 // Verificar al iniciar que la tabla 'productos' en MySQL tenga la columna 'imagen_url'
 conexion.query("SHOW COLUMNS FROM productos LIKE 'imagen_url'", (err, resultados) => {
@@ -132,14 +133,15 @@ app.delete("/productos/:id", (req, res) => {
 
 // 5. Registrar un nuevo mensaje de contacto (POST)
 app.post("/contacto", (req, res) => {
-  const { nombre, email, asunto, mensaje } = req.body;
+  const { nombre, asunto, mensaje } = req.body;
+  const correo = req.body.correo || req.body.email;
 
-  if (!nombre || !email || !asunto || !mensaje) {
+  if (!nombre || !correo || !asunto || !mensaje) {
     return res.status(400).json({ mensaje: "Todos los campos son obligatorios" });
   }
 
-  const sql = "INSERT INTO mensajes_contacto (nombre, email, asunto, mensaje) VALUES (?, ?, ?, ?)";
-  const valores = [nombre, email, asunto, mensaje];
+  const sql = "INSERT INTO contactos (nombre, correo, asunto, mensaje) VALUES (?, ?, ?, ?)";
+  const valores = [nombre, correo, asunto, mensaje];
 
   conexion.query(sql, valores, (error, resultado) => {
     if (error) {
@@ -156,7 +158,8 @@ app.post("/contacto", (req, res) => {
 
 // 6. Consultar todos los mensajes de contacto (GET)
 app.get("/contacto", (req, res) => {
-  const sql = "SELECT * FROM mensajes_contacto ORDER BY fecha_registro DESC";
+  const sql =
+    "SELECT id, nombre, correo AS email, asunto, mensaje, fecha AS fecha_registro FROM contactos ORDER BY fecha DESC";
 
   conexion.query(sql, (error, resultados) => {
     if (error) {
@@ -170,7 +173,7 @@ app.get("/contacto", (req, res) => {
 // 7. Eliminar un mensaje de contacto (DELETE)
 app.delete("/contacto/:id", (req, res) => {
   const id = req.params.id;
-  const sql = "DELETE FROM mensajes_contacto WHERE id = ?";
+  const sql = "DELETE FROM contactos WHERE id = ?";
 
   conexion.query(sql, [id], (error, resultado) => {
     if (error) {

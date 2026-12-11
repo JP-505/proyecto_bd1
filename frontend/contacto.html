@@ -24,12 +24,12 @@
             <h1>Hablemos de tu próxima compra</h1>
             <p>Déjanos tu consulta y nuestro equipo te responderá lo antes posible.</p>
         </div>
-        <form id="contact-form" action="https://proyecto-bd1-slg1.onrender.com" method="POST">
+        <form id="contact-form" action="https://proyecto-bd1-slg1.onrender.com/contacto" method="POST">
             <label for="nombre">Nombre</label>
             <input type="text" name="nombre" id="nombre" placeholder="Escribe tu nombre" required>
             <br><br>
             <label for="correo">Correo</label>
-            <input type="email" name="email" id="correo" placeholder="Escribe tu correo" required>
+            <input type="email" name="correo" id="correo" placeholder="Escribe tu correo" required>
             <br><br>
             <label for="asunto">Asunto</label>
             <input type="text" name="asunto" id="asunto" placeholder="Ej: Consulta sobre un producto" required>
@@ -45,14 +45,7 @@
         <div class="panel-header">
             <h2>Mensajes recibidos</h2>
         </div>
-        <form id="admin-acceso" class="admin-acceso">
-            <label for="admin-password">Contraseña de administrador</label>
-            <input id="admin-password" type="password" autocomplete="current-password" required>
-            <button class="btn btn-small" type="submit">Ver / actualizar mensajes</button>
-        </form>
-        <div id="listaMensajes" class="lista-mensajes">
-            <p class="mensaje-vacio">Ingresa la contraseña de administrador para ver los mensajes.</p>
-        </div>
+        <p class="mensaje-vacio">Los mensajes enviados se guardan en la tabla contactos de MySQL.</p>
     </section>
 
     <footer>
