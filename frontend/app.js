@@ -22,7 +22,9 @@ const textoVistaPrevia = document.getElementById("textoVistaPrevia");
 const btnGuardar = document.getElementById("btnGuardar");
 const btnCancelar = document.getElementById("btnCancelar");
 const tituloFormulario = document.getElementById("tituloFormulario");
-const formContacto = document.getElementById("formularioContacto");
+const formContacto = document.getElementById("contact-form");
+const estadoContacto = document.getElementById("contact-status");
+const CONTACT_API_URL = formContacto ? formContacto.action : `${API_URL}/contacto`;
 
 // Guardamos los productos en memoria para cargarlos fácilmente al editar
 let productosMemoria = [];
@@ -234,48 +236,55 @@ async function eliminarProducto(id) {
 }
 
 const listaMensajes = document.getElementById("listaMensajes");
-const btnRecargarMensajes = document.getElementById("btnRecargarMensajes");
+const dialogoEliminar = document.getElementById("dialogo-eliminar");
+const formularioEliminar = document.getElementById("formulario-eliminar");
+const claveAdminEliminar = document.getElementById("clave-admin-eliminar");
+const estadoEliminar = document.getElementById("estado-eliminar");
+const btnCancelarEliminar = document.getElementById("cancelar-eliminar");
+let idMensajePorEliminar = null;
 
 // 5. Formulario de contacto (POST /contacto)
 if (formContacto) {
   formContacto.addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    const nombre = document.getElementById("contactoNombre").value.trim();
-    const email = document.getElementById("contactoEmail").value.trim();
-    const asunto = document.getElementById("contactoAsunto").value.trim();
-    const mensaje = document.getElementById("contactoMensaje").value.trim();
+    const nombre = formContacto.elements.namedItem("nombre").value.trim();
+    const correo = formContacto.elements.namedItem("correo").value.trim();
+    const asunto = formContacto.elements.namedItem("asunto").value.trim();
+    const mensaje = formContacto.elements.namedItem("mensaje").value.trim();
     const botonSubmit = formContacto.querySelector("button[type='submit']");
+    const textoOriginalBoton = botonSubmit.textContent;
 
     try {
-      if (botonSubmit) {
-        botonSubmit.disabled = true;
-        botonSubmit.textContent = "Enviando...";
-      }
+      botonSubmit.disabled = true;
+      botonSubmit.textContent = "Enviando...";
 
-      const respuesta = await fetch(`${API_URL}/contacto`, {
+      const respuesta = await fetch(CONTACT_API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nombre, email, asunto, mensaje }),
+        body: JSON.stringify({ nombre, correo, asunto, mensaje }),
       });
 
       const datos = await respuesta.json();
 
-      if (respuesta.ok) {
-        alert(datos.mensaje || "¡Mensaje de contacto enviado con éxito!");
-        formContacto.reset();
-        cargarMensajes();
-      } else {
-        alert("Error al enviar mensaje: " + (datos.mensaje || "Ocurrió un problema"));
+      if (!respuesta.ok) {
+        throw new Error(datos.mensaje || "Ocurrió un problema al enviar el mensaje.");
       }
+
+      formContacto.reset();
+      estadoContacto.textContent = datos.mensaje || "¡Mensaje enviado con éxito!";
+      estadoContacto.className = "contact-status exito";
+      estadoContacto.hidden = false;
+      await cargarMensajes();
     } catch (error) {
       console.error("Error al enviar mensaje de contacto:", error);
-      alert("No se pudo conectar con el servidor. Verifica que el backend esté encendido.");
+      estadoContacto.textContent =
+        error.message || "No se pudo conectar con el servidor. Inténtalo de nuevo.";
+      estadoContacto.className = "contact-status error";
+      estadoContacto.hidden = false;
     } finally {
-      if (botonSubmit) {
-        botonSubmit.disabled = false;
-        botonSubmit.textContent = "Enviar Mensaje";
-      }
+      botonSubmit.disabled = false;
+      botonSubmit.textContent = textoOriginalBoton;
     }
   });
 }
@@ -285,14 +294,20 @@ async function cargarMensajes() {
   if (!listaMensajes) return;
 
   try {
-    const respuesta = await fetch(`${API_URL}/contacto`);
+    const respuesta = await fetch(CONTACT_API_URL);
     const mensajes = await respuesta.json();
 
-    listaMensajes.innerHTML = "";
+    if (!respuesta.ok) {
+      throw new Error(mensajes.mensaje || "No se pudieron cargar los mensajes.");
+    }
+
+    listaMensajes.replaceChildren();
 
     if (!Array.isArray(mensajes) || mensajes.length === 0) {
-      listaMensajes.innerHTML =
-        "<p style='color: #64748b; font-style: italic;'>No hay mensajes registrados aún en la base de datos.</p>";
+      const mensajeVacio = document.createElement("p");
+      mensajeVacio.className = "mensaje-vacio";
+      mensajeVacio.textContent = "No hay mensajes registrados todavía.";
+      listaMensajes.appendChild(mensajeVacio);
       return;
     }
 
@@ -307,50 +322,101 @@ async function cargarMensajes() {
       const tarjeta = document.createElement("div");
       tarjeta.classList.add("tarjeta-mensaje");
 
-      tarjeta.innerHTML = `
-        <div class="mensaje-top">
-          <div class="mensaje-autor">
-            <strong>${msg.nombre}</strong>
-            <span class="mensaje-email">&lt;${msg.email}&gt;</span>
-          </div>
-          <span class="mensaje-fecha"> ${fecha}</span>
-        </div>
-        <div class="mensaje-asunto"> Asunto: ${msg.asunto}</div>
-        <div class="mensaje-cuerpo">${msg.mensaje}</div>
-        <button class="btn-eliminar-mensaje" onclick="eliminarMensaje(${msg.id})"> Eliminar</button>
-      `;
+      const encabezado = document.createElement("div");
+      encabezado.className = "mensaje-topo";
+      const autor = document.createElement("strong");
+      autor.textContent = msg.nombre;
+      const correo = document.createElement("span");
+      correo.className = "mensaje-mail";
+      correo.textContent = `<${msg.email}>`;
+      encabezado.append(autor, correo);
+
+      const fechaElemento = document.createElement("span");
+      fechaElemento.textContent = fecha;
+      encabezado.appendChild(fechaElemento);
+
+      const asunto = document.createElement("div");
+      asunto.className = "mensaje-asunto";
+      asunto.textContent = `Asunto: ${msg.asunto}`;
+
+      const cuerpo = document.createElement("div");
+      cuerpo.className = "mensaje-cuerpo";
+      cuerpo.textContent = msg.mensaje;
+
+      const acciones = document.createElement("div");
+      acciones.className = "mensaje-acciones";
+      const btnEliminar = document.createElement("button");
+      btnEliminar.className = "btn-eliminar";
+      btnEliminar.type = "button";
+      btnEliminar.textContent = "Eliminar";
+      btnEliminar.addEventListener("click", () => {
+        idMensajePorEliminar = msg.id;
+        claveAdminEliminar.value = "";
+        estadoEliminar.textContent = "";
+        dialogoEliminar.showModal();
+        claveAdminEliminar.focus();
+      });
+      acciones.appendChild(btnEliminar);
+
+      tarjeta.append(encabezado, asunto, cuerpo, acciones);
 
       listaMensajes.appendChild(tarjeta);
     });
   } catch (error) {
     console.error("Error al cargar los mensajes:", error);
-    listaMensajes.innerHTML =
-      "<p style='color: #dc2626;'>Error al conectar con el servidor para obtener los mensajes.</p>";
+    listaMensajes.replaceChildren();
+    const mensajeError = document.createElement("p");
+    mensajeError.className = "mensaje-vacio";
+    mensajeError.textContent = error.message || "Error al conectar con el servidor.";
+    listaMensajes.appendChild(mensajeError);
   }
 }
 
-// 7. Eliminar un mensaje de contacto (DELETE /contacto/:id)
-async function eliminarMensaje(id) {
-  const confirmar = confirm("¿Deseas eliminar este mensaje de contacto?");
-  if (!confirmar) return;
+if (formularioEliminar) {
+  formularioEliminar.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (idMensajePorEliminar === null) return;
 
-  try {
-    const respuesta = await fetch(`${API_URL}/contacto/${id}`, {
-      method: "DELETE",
-    });
+    const botonSubmit = formularioEliminar.querySelector("button[type='submit']");
+    botonSubmit.disabled = true;
 
-    if (respuesta.ok) {
-      cargarMensajes();
-    } else {
-      alert("No se pudo eliminar el mensaje.");
+    try {
+      const respuesta = await fetch(
+        `${CONTACT_API_URL}/${encodeURIComponent(idMensajePorEliminar)}`,
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Basic ${btoa(`admin:${claveAdminEliminar.value}`)}`,
+          },
+        },
+      );
+      const datos = await respuesta.json();
+
+      if (!respuesta.ok) {
+        throw new Error(datos.mensaje || "No se pudo eliminar el mensaje.");
+      }
+
+      dialogoEliminar.close();
+      await cargarMensajes();
+    } catch (error) {
+      console.error("Error al eliminar mensaje:", error);
+      estadoEliminar.textContent = error.message || "No se pudo eliminar el mensaje.";
+    } finally {
+      botonSubmit.disabled = false;
     }
-  } catch (error) {
-    console.error("Error al eliminar mensaje:", error);
-  }
+  });
 }
 
-if (btnRecargarMensajes) {
-  btnRecargarMensajes.addEventListener("click", cargarMensajes);
+if (btnCancelarEliminar) {
+  btnCancelarEliminar.addEventListener("click", () => dialogoEliminar.close());
+}
+
+if (dialogoEliminar) {
+  dialogoEliminar.addEventListener("close", () => {
+    formularioEliminar.reset();
+    estadoEliminar.textContent = "";
+    idMensajePorEliminar = null;
+  });
 }
 
 // ============================================================================

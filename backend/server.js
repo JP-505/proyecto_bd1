@@ -1,6 +1,7 @@
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
+const crypto = require("node:crypto");
 const conexion = require("./db"); // Conexión MySQL creada en db.js
 const Resena = require("./mongo"); // Modelo MongoDB creado en mongo.js
 const { subirImagenCloudinary } = require("./cloudinary"); // Servicio de imágenes Cloudinary
@@ -12,6 +13,30 @@ app.use(cors()); // Permitir peticiones desde el frontend
 // Ampliamos el límite a 10MB para permitir el envío de imágenes en Base64 hacia Cloudinary
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: false }));
+
+function autenticarAdministradorContacto(req, res, next) {
+  const claveConfigurada = process.env.CONTACT_ADMIN_PASSWORD;
+  if (!claveConfigurada) {
+    return res.status(503).json({ mensaje: "El acceso de administrador no está configurado." });
+  }
+
+  const autorizacion = req.get("authorization") || "";
+  const coincidencia = autorizacion.match(/^Basic ([A-Za-z0-9+/]+=*)$/);
+  if (!coincidencia) {
+    return res.status(401).json({ mensaje: "Contraseña de administrador incorrecta." });
+  }
+
+  const credenciales = Buffer.from(coincidencia[1], "base64");
+  const credencialesEsperadas = Buffer.from(`admin:${claveConfigurada}`);
+  if (
+    credenciales.length !== credencialesEsperadas.length ||
+    !crypto.timingSafeEqual(credenciales, credencialesEsperadas)
+  ) {
+    return res.status(401).json({ mensaje: "Contraseña de administrador incorrecta." });
+  }
+
+  next();
+}
 
 // Verificar al iniciar que la tabla 'productos' en MySQL tenga la columna 'imagen_url'
 conexion.query("SHOW COLUMNS FROM productos LIKE 'imagen_url'", (err, resultados) => {
@@ -171,7 +196,7 @@ app.get("/contacto", (req, res) => {
 });
 
 // 7. Eliminar un mensaje de contacto (DELETE)
-app.delete("/contacto/:id", (req, res) => {
+app.delete("/contacto/:id", autenticarAdministradorContacto, (req, res) => {
   const id = req.params.id;
   const sql = "DELETE FROM contactos WHERE id = ?";
 

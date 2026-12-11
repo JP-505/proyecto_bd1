@@ -39,18 +39,36 @@
             <br><br>
             <button type="submit" class="btn">Enviar</button>
         </form>
+        <p id="contact-status" class="contact-status" aria-live="polite" hidden></p>
     </div>
 
     <section class="panel-mensajes">
         <div class="panel-header">
             <h2>Mensajes recibidos</h2>
         </div>
-        <p class="mensaje-vacio">Los mensajes enviados se guardan en la tabla contactos de MySQL.</p>
+        <div id="listaMensajes" class="lista-mensajes" aria-live="polite">
+            <p class="mensaje-vacio">Cargando mensajes...</p>
+        </div>
     </section>
+
+    <dialog id="dialogo-eliminar" class="dialogo-eliminar" aria-labelledby="titulo-dialogo-eliminar">
+        <form id="formulario-eliminar">
+            <h2 id="titulo-dialogo-eliminar">Confirmar eliminación</h2>
+            <p>Ingresa la contraseña de administrador para borrar este mensaje.</p>
+            <label for="clave-admin-eliminar">Contraseña de administrador</label>
+            <input id="clave-admin-eliminar" type="password" autocomplete="current-password" required>
+            <p id="estado-eliminar" class="estado-eliminar" role="status" aria-live="polite"></p>
+            <div class="acciones-dialogo">
+                <button id="cancelar-eliminar" type="button" class="btn btn-small">Cancelar</button>
+                <button type="submit" class="btn btn-small btn-eliminar-confirmar">Eliminar</button>
+            </div>
+        </form>
+    </dialog>
 
     <footer>
         <p>&copy; 2026 Mi Tienda — Proyecto Formativo con Node.js, Express y MySQL.</p>
     </footer>
-    
+
+    <script src="app.js"></script>
 </body>
 </html>

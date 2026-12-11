@@ -138,6 +138,26 @@ body {
     margin-bottom: 0.85rem;
 }
 
+.contact-status {
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.contact-status.exito {
+    color: #166534;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+}
+
+.contact-status.error {
+    color: #991b1b;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+}
+
 .tarjeta:focus-within {
     border-color: rgba(0, 168, 255, 0.45);
     box-shadow: 0 18px 48px rgba(0, 136, 209, 0.12);
@@ -169,27 +189,16 @@ body {
     color: var(--text-main);
 }
 
-.admin-acceso {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    gap: 0.75rem;
-    margin-bottom: 1.25rem;
-    padding: 1rem;
-    border-radius: 12px;
-    background: #f2faff;
-    border: 1px solid #dceef7;
-    border-radius: 14px;
-}
-
-.admin-acceso label {
-    grid-column: 1 / -1;
-    margin: 0;
-}
-
 .lista-mensajes {
     display: grid;
     gap: 0.85rem;
+}
+
+.tarjeta-mensaje {
+    background: linear-gradient(145deg, #ffffff, #fafbfe);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.05rem;
 }
 
 .mensaje-item {
@@ -239,6 +248,8 @@ body {
 
 .mensaje-cuerpo {
     font-size: 0.88rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 .mensaje-vacio {
@@ -250,6 +261,61 @@ body {
     display: flex;
     justify-content: flex-end;
     margin-top: 0.65rem;
+}
+
+.dialogo-eliminar {
+    width: min(430px, calc(100% - 2rem));
+    margin: auto;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.dialogo-eliminar::backdrop {
+    background: rgba(8, 24, 39, 0.56);
+    backdrop-filter: blur(3px);
+}
+
+.dialogo-eliminar h2 {
+    margin-bottom: 0.6rem;
+    color: var(--text-main);
+    font-size: 1.2rem;
+}
+
+.dialogo-eliminar form > p:first-of-type {
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.estado-eliminar {
+    min-height: 1.2rem;
+    margin-top: 0.6rem;
+    color: #b91c1c;
+    font-size: 0.85rem;
+}
+
+.acciones-dialogo {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin-top: 0.4rem;
+}
+
+.acciones-dialogo .btn {
+    width: auto;
+    min-width: 100px;
+}
+
+.acciones-dialogo .btn-eliminar-confirmar {
+    background: #b4232d;
+    box-shadow: none;
+}
+
+.acciones-dialogo .btn-eliminar-confirmar:hover {
+    background: #941b24;
+    box-shadow: none;
 }
 
 form label {
@@ -368,14 +434,6 @@ footer {
     .nav-links a {
         padding: 0.45rem 0.5rem;
         white-space: nowrap;
-    }
-
-    .admin-acceso {
-        grid-template-columns: 1fr;
-    }
-
-    .admin-acceso label {
-        grid-column: 1;
     }
 
     .btn-small {
