@@ -3,7 +3,7 @@ const express = require("express");
 const cors = require("cors");
 const conexion = require("./db"); // Conexión MySQL creada en db.js
 const Resena = require("./mongo"); // Modelo MongoDB creado en mongo.js
-const { subirImagenCloudinary } = require("./cloudinary"); // Servicio de imágenes Cloudinary
+const { subirImagenBase64 } = require("./cloudinary"); // Servicio de imágenes Cloudinary
 
 const app = express();
 
@@ -52,7 +52,7 @@ app.post("/productos", async (req, res) => {
 
     // Si el usuario seleccionó un archivo de imagen, lo subimos primero a Cloudinary
     if (imagenBase64) {
-      urlImagenFinal = await subirImagenCloudinary(imagenBase64);
+      urlImagenFinal = await subirImagenBase64(imagenBase64);
     }
 
     const sql = "INSERT INTO productos (nombre, precio, stock, imagen_url) VALUES (?, ?, ?, ?)";
@@ -87,7 +87,7 @@ app.put("/productos/:id", async (req, res) => {
 
     // Si el usuario escogió una nueva imagen al editar, la subimos a Cloudinary y reemplazamos el enlace
     if (imagenBase64) {
-      urlImagenFinal = await subirImagenCloudinary(imagenBase64);
+      urlImagenFinal = await subirImagenBase64(imagenBase64);
     }
 
     const sql =
