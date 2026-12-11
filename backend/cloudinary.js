@@ -18,7 +18,7 @@ cloudinary.config({
 //Recibe una imagen en formato base64 desde el frontend y la sube a Cloudinary
 // en la carpeta "mi_tienda_produsctos" y retorna un enlace seguro (https).
 
-async function subirImganeCloudinary(imagenBase64) {
+async function subirImagenCloudinary(imagenBase64) {
     if (!cloudName || !apiKey || !apiSecret) {
         throw new Error(
             "Falatan las credenciales de Cloudinary en el archivo .env"
@@ -41,4 +41,4 @@ async function subirImganeCloudinary(imagenBase64) {
     return resultado.secure_url;
 }
 
-module.exports = { cloudinary, SubirImagenCloudinary: subirImganeCloudinary, subirImganeCloudinary };
+module.exports = { cloudinary, subirImagenCloudinary };
