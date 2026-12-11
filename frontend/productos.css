@@ -5,14 +5,14 @@
 }
 
 :root {
-    --bg-page: #f4f7fb;
-    --text-main: #172033;
+    --bg-page: #f3f9fd;
+    --text-main: #102238;
     --text-muted: #6b7280;
-    --primary: #315ee7;
-    --primary-hover: #2448b8;
-    --border: #e7eaf0;
+    --primary: #0077b6;
+    --primary-hover: #005e91;
+    --border: #dceaf2;
     --white: #ffffff;
-    --shadow: 0 14px 40px rgba(28, 39, 64, 0.07);
+    --shadow: 0 18px 44px rgba(16, 54, 82, 0.08);
 }
 
 body {
@@ -21,7 +21,7 @@ body {
     flex-direction: column;
     font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
     background:
-        radial-gradient(circle at top left, rgba(49, 94, 231, 0.07), transparent 28rem),
+        radial-gradient(circle at top left, rgba(0, 168, 255, 0.12), transparent 28rem),
         var(--bg-page);
     color: var(--text-main);
     line-height: 1.6;
@@ -79,12 +79,12 @@ body {
 
 .nav-links a[href="#productos"] {
     color: var(--primary);
-    background: #eef3ff;
+    background: #e4f7ff;
 }
 
 .nav-links a:hover {
     color: var(--primary);
-    background: #eef3ff;
+    background: #e4f7ff;
     transform: translateY(-1px);
 }
 
@@ -109,6 +109,17 @@ main.contenedor {
     margin-bottom: 0.55rem;
 }
 
+.encabezado-principal h1::after {
+    content: "";
+    display: block;
+    width: 58px;
+    height: 4px;
+    margin: 0.85rem auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0077b6, #00bfff);
+    box-shadow: 0 0 16px rgba(0, 168, 255, 0.35);
+}
+
 .encabezado-principal p {
     color: var(--text-muted);
     font-size: 0.95rem;
@@ -130,9 +141,15 @@ main.contenedor {
     box-shadow: var(--shadow);
 }
 
+.tarjeta:focus-within {
+    border-color: rgba(0, 168, 255, 0.45);
+    box-shadow: 0 18px 48px rgba(0, 136, 209, 0.12);
+}
+
 .tarjeta h2 {
     color: var(--text-main);
     font-size: 1.2rem;
+    letter-spacing: -0.025em;
     margin-bottom: 1.35rem;
     border-bottom: 1px solid var(--border);
     padding-bottom: 1rem;
@@ -179,7 +196,7 @@ main.contenedor {
 .campo textarea:focus {
     border-color: var(--primary);
     background: #fcfdff;
-    box-shadow: 0 0 0 4px rgba(49, 94, 231, 0.11);
+    box-shadow: 0 0 0 4px rgba(0, 168, 255, 0.14);
 }
 
 .campo input[type="file"] {
@@ -192,7 +209,7 @@ main.contenedor {
     border: 0;
     border-radius: 7px;
     padding: 0.45rem 0.65rem;
-    background: #eef3ff;
+    background: #e4f7ff;
     color: var(--primary);
     font-family: inherit;
     font-weight: 700;
@@ -251,12 +268,13 @@ main.contenedor {
 .btn-guardar {
     flex: 1;
     color: #ffffff;
-    background: linear-gradient(135deg, var(--primary), #557cf0);
-    box-shadow: 0 8px 18px rgba(49, 94, 231, 0.22);
+    background: linear-gradient(135deg, #006ba6, #007db8);
+    box-shadow: 0 8px 20px rgba(0, 168, 255, 0.25);
 }
 
 .btn-guardar:hover {
     background: var(--primary-hover);
+    box-shadow: 0 12px 25px rgba(0, 168, 255, 0.32);
 }
 
 .btn-cancelar {
@@ -277,20 +295,21 @@ main.contenedor {
 
 .producto {
     min-width: 0;
-    background: linear-gradient(145deg, #ffffff, #fafbfe);
+    background: linear-gradient(145deg, #ffffff, #f3faff);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 16px;
     padding: 0.75rem;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
+    box-shadow: 0 8px 20px rgba(16, 54, 82, 0.04);
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .producto:hover {
     transform: translateY(-3px);
-    border-color: #d7deea;
-    box-shadow: 0 12px 28px rgba(28, 39, 64, 0.08);
+    border-color: #a7e4ff;
+    box-shadow: 0 14px 30px rgba(0, 136, 209, 0.13);
 }
 
 .producto-imagen-box {
@@ -358,7 +377,7 @@ main.contenedor {
 
 .btn-editar {
     background: #edf1f7;
-    color: #44516a;
+    color: #12618a;
 }
 
 .btn-editar:hover {
@@ -375,7 +394,7 @@ main.contenedor {
 }
 
 .footer {
-    background: #111827;
+    background: #081827;
     color: #aab4c3;
     padding: 1.35rem 0;
     margin-top: auto;

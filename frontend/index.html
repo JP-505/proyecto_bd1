@@ -10,11 +10,12 @@
 </head>
 <body>
 
-    <!-- Barra de Navegación (Idéntica a tu captura) -->
+    <!-- Barra de navegación -->
     <header class="navbar">
         <div class="nav-container">
             <a href="index.html" class="logo">
                 <span class="logo-dark">Mi</span><span class="logo-blue">Tienda</span>
+                <span class="logo-dot"></span>
             </a>
             <nav class="nav-links">
                 <a href="index.html" class="active">Inicio</a>
@@ -27,41 +28,105 @@
 
     <!-- Contenido Principal -->
     <main class="main-container">
-        
-        <!-- Encabezado de Bienvenida -->
+
+        <!-- Hero -->
         <section class="hero-header">
-            <h1>Bienvenido a MiTienda</h1>
-            <p class="subtitle">Plataforma centralizada de inventario y administración conectada a MySQL y Express</p>
-            <div class="hero-actions">
-                <a href="productos.html" class="btn-primary">Ir a Gestión de Productos</a>
-                <a href="#resumen" class="btn-secondary">Ver Resumen</a>
+            <div class="hero-copy">
+                <div class="eyebrow"><span></span> Panel administrativo</div>
+                <h1>Tu tienda,<br><span>conectada y bajo control.</span></h1>
+                <p class="subtitle">Gestiona inventario, productos y atención al cliente desde una plataforma rápida, moderna y centralizada.</p>
+                <div class="hero-actions">
+                    <a href="productos.html" class="btn-primary">
+                        Gestionar productos
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    <a href="#resumen" class="btn-secondary">Ver estadísticas</a>
+                </div>
+                <div class="hero-trust">
+                    <span class="trust-badge">MySQL</span>
+                    <span class="trust-badge">Express</span>
+                    <span class="trust-badge">Node.js</span>
+                </div>
+            </div>
+
+            <div class="hero-visual" aria-label="Vista previa del panel">
+                <div class="visual-glow"></div>
+                <div class="dashboard-preview">
+                    <div class="preview-topbar">
+                        <div class="preview-brand"><span></span> MiTienda</div>
+                        <div class="preview-avatar">MT</div>
+                    </div>
+                    <div class="preview-content">
+                        <div class="preview-heading">
+                            <div>
+                                <span>Resumen general</span>
+                                <strong>Inventario</strong>
+                            </div>
+                            <span class="preview-live">En línea</span>
+                        </div>
+                        <div class="preview-stats">
+                            <div><span>Productos</span><strong>3</strong></div>
+                            <div><span>Stock</span><strong>43</strong></div>
+                        </div>
+                        <div class="preview-chart">
+                            <div class="chart-bars" aria-hidden="true">
+                                <span style="height: 42%"></span>
+                                <span style="height: 58%"></span>
+                                <span style="height: 48%"></span>
+                                <span style="height: 76%"></span>
+                                <span style="height: 64%"></span>
+                                <span style="height: 88%"></span>
+                                <span style="height: 72%"></span>
+                            </div>
+                            <div class="chart-labels"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="floating-card floating-card-top">
+                    <span class="floating-icon">✓</span>
+                    <div><strong>Actualización</strong><small>Inventario sincronizado</small></div>
+                </div>
+                <div class="floating-card floating-card-bottom">
+                    <div class="mini-ring">43</div>
+                    <div><strong>Unidades</strong><small>Disponibles ahora</small></div>
+                </div>
             </div>
         </section>
 
         <!-- Tarjetas de Resumen / Estadísticas rápidas -->
         <section id="resumen" class="stats-grid">
             <div class="card stat-card">
-                <span class="stat-label">Total de Productos</span>
-                <h2 class="stat-value">3</h2>
-                <span class="stat-detail">Registrados en base de datos</span>
+                <div class="stat-icon stat-icon-blue" aria-hidden="true">▦</div>
+                <div>
+                    <span class="stat-label">Total de Productos</span>
+                    <h2 class="stat-value">3</h2>
+                    <span class="stat-detail">Registrados en base de datos</span>
+                </div>
             </div>
 
             <div class="card stat-card">
-                <span class="stat-label">Unidades en Stock</span>
-                <h2 class="stat-value">43</h2>
-                <span class="stat-detail">Disponibles para venta</span>
+                <div class="stat-icon stat-icon-cyan" aria-hidden="true">↗</div>
+                <div>
+                    <span class="stat-label">Unidades en Stock</span>
+                    <h2 class="stat-value">43</h2>
+                    <span class="stat-detail">Disponibles para venta</span>
+                </div>
             </div>
 
             <div class="card stat-card">
-                <span class="stat-label">Estado del Servidor</span>
-                <h2 class="stat-value status-online">En línea</h2>
-                <span class="stat-detail">Node.js + Express + MySQL</span>
+                <div class="stat-icon stat-icon-green" aria-hidden="true">●</div>
+                <div>
+                    <span class="stat-label">Estado del Servidor</span>
+                    <h2 class="stat-value status-online">En línea</h2>
+                    <span class="stat-detail">Node.js + Express + MySQL</span>
+                </div>
             </div>
         </section>
 
         <!-- Sección de Accesos Rápidos / Destacados -->
         <section class="card featured-section">
             <div class="section-header">
+                <span class="section-kicker">Todo en un solo lugar</span>
                 <h2>Accesos Rápidos del Sistema</h2>
             </div>
             <div class="features-grid">

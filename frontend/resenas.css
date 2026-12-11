@@ -1,21 +1,21 @@
 :root {
-    --bg-page: #f4f7fb;
+    --bg-page: #f3f9fd;
     --bg-white: #ffffff;
-    --text-main: #172033;
+    --text-main: #102238;
     --text-muted: #6b7280;
-    --primary-blue: #315ee7;
-    --primary-blue-hover: #2448b8;
-    --primary-soft: #eef3ff;
+    --primary-blue: #0077b6;
+    --primary-blue-hover: #005e91;
+    --primary-soft: #e4f7ff;
     --btn-gray-bg: #eef1f6;
     --btn-gray-text: #4b5565;
-    --border-color: #e7eaf0;
-    --shadow-card: 0 14px 40px rgba(28, 39, 64, 0.07);
-    --shadow-hover: 0 18px 45px rgba(28, 39, 64, 0.12);
+    --border-color: #dceaf2;
+    --shadow-card: 0 18px 44px rgba(16, 54, 82, 0.08);
+    --shadow-hover: 0 18px 45px rgba(0, 136, 209, 0.14);
 }
 
 body {
     background:
-        radial-gradient(circle at top left, rgba(49, 94, 231, 0.07), transparent 28rem),
+        radial-gradient(circle at top left, rgba(0, 168, 255, 0.12), transparent 28rem),
         var(--bg-page);
 }
 
@@ -41,7 +41,8 @@ main.contenedor {
     margin-right: 0.35rem;
     border-radius: 9px;
     color: #ffffff;
-    background: linear-gradient(135deg, #315ee7, #688bf2);
+    background: linear-gradient(135deg, #00a8ff, #35d4ff);
+    box-shadow: 0 6px 16px rgba(0, 168, 255, 0.25);
     font-size: 0.95rem;
 }
 
@@ -156,7 +157,7 @@ main.contenedor {
 .campo textarea:focus {
     border-color: var(--primary-blue);
     background-color: #fcfdff;
-    box-shadow: 0 0 0 4px rgba(49, 94, 231, 0.11);
+    box-shadow: 0 0 0 4px rgba(0, 168, 255, 0.14);
 }
 
 .campo textarea {
@@ -189,13 +190,13 @@ main.contenedor {
 .btn-guardar {
     flex: 1;
     color: #ffffff;
-    background: linear-gradient(135deg, var(--primary-blue), #4c78ed);
-    box-shadow: 0 8px 18px rgba(49, 94, 231, 0.22);
+    background: linear-gradient(135deg, #006ba6, #007db8);
+    box-shadow: 0 8px 20px rgba(0, 168, 255, 0.25);
 }
 
 .btn-guardar:hover {
-    background-color: var(--primary-blue-hover);
-    box-shadow: 0 10px 22px rgba(49, 94, 231, 0.28);
+    background: linear-gradient(135deg, #005e91, #0073aa);
+    box-shadow: 0 12px 25px rgba(0, 168, 255, 0.32);
 }
 
 .btn-cancelar {
@@ -216,16 +217,16 @@ main.contenedor {
     min-width: 0;
     padding: 1.15rem 1.2rem;
     background:
-        linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 253, 0.98));
+        linear-gradient(145deg, rgba(255, 255, 255, 0.99), rgba(240, 249, 255, 0.98));
     border: 1px solid var(--border-color);
-    border-radius: 14px;
+    border-radius: 16px;
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .tarjeta-resena:hover {
     transform: translateY(-2px);
-    border-color: #d7deea;
-    box-shadow: 0 12px 28px rgba(28, 39, 64, 0.08);
+    border-color: #a7e4ff;
+    box-shadow: 0 14px 30px rgba(0, 136, 209, 0.13);
 }
 
 .resena-encabezado {
@@ -233,6 +234,11 @@ main.contenedor {
     align-items: flex-start;
     justify-content: space-between;
     gap: 1rem;
+}
+
+.resena-encabezado > div:first-child {
+    padding-left: 0.75rem;
+    border-left: 3px solid #00a8ff;
 }
 
 .resena-producto {
@@ -309,7 +315,7 @@ main.contenedor {
     display: inline-flex;
     padding: 0.28rem 0.55rem;
     border-radius: 999px;
-    color: #315ee7;
+    color: #007cae;
     background: var(--primary-soft);
     font-size: 0.72rem;
     font-weight: 700;
@@ -321,7 +327,7 @@ main.contenedor {
     justify-content: space-between;
     gap: 0.75rem;
     padding-top: 0.8rem;
-    border-top: 1px solid #edf0f4;
+    border-top: 1px solid #dceef7;
 }
 
 .resena-meta {
@@ -367,6 +373,15 @@ main.contenedor {
 
 .footer {
     border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.tarjeta:focus-within {
+    border-color: rgba(0, 168, 255, 0.45);
+    box-shadow: 0 18px 48px rgba(0, 136, 209, 0.12);
+}
+
+.tarjeta h2 {
+    letter-spacing: -0.025em;
 }
 
 @media (max-width: 760px) {
